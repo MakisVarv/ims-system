@@ -20,10 +20,14 @@ def _persist(instance):
             None,
         )
 
-        field = {
-            "catalog_product_sku_ci": "sku",
-            "catalog_category_name_ci": "name",
-        }.get(constraint)
+        field = (
+            {
+                "catalog_product_sku_ci": "sku",
+                "catalog_category_name_ci": "name",
+            }.get(constraint)
+            if isinstance(constraint, str)
+            else None
+        )
 
         if field:
             raise ValidationError(

@@ -1,4 +1,5 @@
 import logging
+from typing import cast
 
 from django.contrib.auth import authenticate, login, logout
 from django.middleware.csrf import get_token
@@ -80,15 +81,17 @@ class LoginView(AuthAPIView):
         auth=[],
     )
     def post(self, request):
-        # Ελέγχουμε CSRF ακόμη και πριν συνδεθεί ο χρήστης.
         SessionAuthentication401().enforce_csrf(request)
 
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
+        credentials = cast(dict[str, str], serializer.validated_data)
+
         user = authenticate(
             request=request._request,
-            credentials=serializer.validated_data,
+            username=credentials["username"],
+            password=credentials["password"],
         )
 
         if user is None:
