@@ -12,6 +12,9 @@ drf-spectacular = "<0.31,>=0.30"
 django-filter = "<27,>=26.2"
 
 [dev-packages]
+ruff = "*"
+black = "*"
+pre-commit = "*"
 
 [requires]
 python_version = "3.14"
